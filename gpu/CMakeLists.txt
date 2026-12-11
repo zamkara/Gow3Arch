@@ -102,7 +102,7 @@ function(add_host_shader FILENAME SHADER_NAME)
         COMMAND ${CMAKE_COMMAND} -E make_directory ${SHADER_DIR}
         COMMAND ${GLSLANG_COMPILER} --target-env vulkan1.3 -o ${OUT} --vn ${SYMBOL} ${DEFINES} ${SHADER_SRC}/${FILENAME}
         COMMAND ${CMAKE_COMMAND} "-DHEADER_FILE=${OUT}" -P ${SHADER_SRC}/AddShaderHeaderInclude.cmake
-        DEPENDS ${SHADER_SRC}/${FILENAME} ${SHADER_SRC}/smaa/SMAA.h VERBATIM)
+        DEPENDS ${SHADER_SRC}/${FILENAME} ${SHADER_SRC}/smaa/SMAA.h ${SHADER_SRC}/hdr/renodx.glsl VERBATIM)
     set(SHADER_HEADERS ${SHADER_HEADERS} ${OUT} PARENT_SCOPE)
 endfunction()
 add_host_shader(color_to_ms_depth.frag color_to_ms_depth_frag)
@@ -114,6 +114,12 @@ add_host_shader(fs_tri.vert fs_tri_vert)
 add_host_shader(fsr.comp fsr_easu_comp SAMPLE_EASU=1)
 add_host_shader(fsr.comp fsr_rcas_comp SAMPLE_RCAS=1)
 add_host_shader(post_process.frag post_process_frag)
+# spartanport: native-HDR float scene targets, between the 8-bit image and its proxy (vk_scene_resolution.cpp).
+add_host_shader(hdr_target_copy.frag hdr_target_copy_frag)
+# spartanport: native HDR (docs/HDR.md): the passes on the float scene targets (the colour grade, the
+# frame copy's Game to UI Brightness) and the prerendered videos' upscaling and AutoHDR.
+add_host_shader(hdr_scene.comp hdr_scene_comp)
+add_host_shader(hdr_video.comp hdr_video_comp)
 # spartanport: the menu overlay's fragment shader on the HDR10 swapchain (spartanport_overlay.cpp).
 add_host_shader(overlay_hdr.frag overlay_hdr_frag)
 # spartanport: anti-aliasing of the finished frame (host_passes/aa_pass.cpp): FXAA and the three SMAA passes.
@@ -414,6 +420,15 @@ target_link_libraries(serdes-test PRIVATE fmt::fmt)
 add_executable(motion-history-test EXCLUDE_FROM_ALL ../tests/test_motion_history.cpp)
 target_compile_options(motion-history-test PRIVATE -UNDEBUG -Wall -Wextra -Werror)
 target_include_directories(motion-history-test PRIVATE ..)
+add_executable(quad-rect-tcs-test EXCLUDE_FROM_ALL ../tests/test_quad_rect_tcs.cpp
+    ../tests/test_gpu_runtime_stubs.cpp)
+target_include_directories(quad-rect-tcs-test PRIVATE shim shadps4 third_party/gcn/include)
+target_compile_options(quad-rect-tcs-test PRIVATE -UNDEBUG -fPIC)
+target_link_libraries(quad-rect-tcs-test PRIVATE spartanportgpu)
+if (WIN32)
+    target_sources(quad-rect-tcs-test PRIVATE ../src/compat_win.c)
+    target_link_libraries(quad-rect-tcs-test PRIVATE onecore)
+endif()
 add_executable(motion-shader-test EXCLUDE_FROM_ALL ../tests/test_motion_shaders.cpp ../tests/test_gpu_runtime_stubs.cpp)
 target_include_directories(motion-shader-test PRIVATE shim shadps4 third_party/gcn/include)
 target_link_libraries(motion-shader-test PRIVATE spartanportgpu)
