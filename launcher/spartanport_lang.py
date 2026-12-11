@@ -2942,6 +2942,29 @@ EXTRA.setdefault('es', {}).update({'Anti-aliasing': 'Suavizado de bordes', _anti
 EXTRA.setdefault('zh', {}).update({'Anti-aliasing': '抗锯齿', _anti_aliasing_help: '平滑锯齿边缘。FXAA 开销低但画面略软；SMAA 更清晰，但开销稍高。两者也会轻微影响界面。若要在原生分辨率下使用时间抗锯齿，请在升频器中选择 TAA（Native AA 预设）；这是针对本游戏调校的方案。默认值已经优化，也可以在游戏菜单（Insert / R3+L2）> 图像中调整。使用 TAA 时请将此选项设为关闭。'})
 EXTRA.setdefault('id', {}).update({'Anti-aliasing': 'Antialiasing', _anti_aliasing_help: 'Menghaluskan tepi bergerigi. FXAA ringan tetapi sedikit buram; SMAA lebih tajam dengan biaya kinerja sedikit lebih tinggi. Keduanya sedikit memengaruhi HUD. Untuk antialiasing temporal pada resolusi asli, pilih TAA di Upscaler (preset Native AA), yang disetel untuk gim ini. Nilai bawaan sudah dioptimalkan; semua pengaturan dapat diubah melalui menu dalam gim (Insert / R3+L2) > Gambar. Saat memakai TAA, nonaktifkan opsi ini.'})
 
+
+_shader_precompile_help = (
+    'Compiles the shipped shader list before the game runs, on the first launch or after a driver '
+    'update, so new areas stutter less. Esc or Circle skips it. Switch it off to start the game '
+    'immediately without waiting.'
+)
+EXTRA['pt'].update({
+    'Prepare all shaders on first start': 'Preparar todos os shaders na primeira inicialização',
+    _shader_precompile_help: 'Compila a lista de shaders incluída antes de executar o jogo, na primeira inicialização ou após uma atualização do driver, para reduzir engasgos em novas áreas. Pressione Esc ou Círculo para pular. Desative para iniciar o jogo imediatamente.',
+})
+EXTRA['es'].update({
+    'Prepare all shaders on first start': 'Preparar todos los shaders en el primer inicio',
+    _shader_precompile_help: 'Compila la lista de shaders incluida antes de ejecutar el juego, en el primer inicio o tras actualizar el controlador, para reducir los tirones en zonas nuevas. Pulsa Esc o Círculo para omitirlo. Desactiva la opción para iniciar el juego de inmediato.',
+})
+EXTRA['zh'].update({
+    'Prepare all shaders on first start': '首次启动时预编译所有着色器',
+    _shader_precompile_help: '首次启动或更新驱动程序后，在游戏运行前编译随附的着色器列表，以减少进入新区域时的卡顿。按 Esc 或圆圈键可跳过。关闭此选项即可立即启动游戏。',
+})
+EXTRA['id'].update({
+    'Prepare all shaders on first start': 'Siapkan semua shader saat pertama kali dijalankan',
+    _shader_precompile_help: 'Mengompilasi daftar shader bawaan sebelum gim berjalan, saat pertama kali dibuka atau setelah driver diperbarui, agar gim lebih lancar di area baru. Tekan Esc atau tombol Lingkaran untuk melewatinya. Nonaktifkan opsi ini untuk langsung memulai gim.',
+})
+
 _tables = {}
 
 
