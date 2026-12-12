@@ -96,6 +96,8 @@ assertions uncovered are listed under [Partly covered](#partly-covered).
 | `tests/test_launcher_controls.py::ControlMapTest::test_new_directions_do_not_take_keys_from_saved_actions` | `src/core/controls.rs::tests::new_directions_do_not_take_keys_from_saved_actions` | ported |
 | `tests/test_launcher_controls.py::ControlMapTest::test_unbinding_several_inputs_does_not_swap_their_old_keys` | `src/core/controls.rs::tests::unbinding_several_inputs_does_not_swap_their_old_keys` | ported |
 | `tests/test_launcher_controls.py::ControlMapTest::test_direction_conflicts_swap_and_invalid_entries_are_not_forwarded` | `src/core/controls.rs::tests::direction_conflicts_swap_and_invalid_entries_are_not_forwarded` | ported |
+| `tests/test_launcher_controls.py::ControlMapTest::test_shader_precompile_is_on_without_a_saved_choice` | `src/core/env.rs::tests::shader_cache_switches_reach_the_game` | ported |
+| `tests/test_launcher_controls.py::ControlMapTest::test_saved_shader_precompile_choice_is_preserved` | `src/core/env.rs::tests::shader_cache_switches_reach_the_game` | ported |
 | `tests/test_launcher_controls.py::ControlMapTest::test_shader_notes_are_off_without_a_saved_choice` | `src/core/env.rs::tests::shader_notes_are_off_without_a_saved_choice` | ported |
 | `tests/test_launcher_controls.py::ControlMapTest::test_saved_shader_notes_choice_is_preserved` | `src/core/env.rs::tests::saved_shader_notes_choice_is_preserved` | ported |
 | `tests/test_launcher_controls.py::ControlMapTest::test_new_cheats_default_to_disabled` | `tests/fixtures.rs::collect_matches_python_for_edited_case` | replaced by `tests/fixtures.rs::collect_matches_python_for_edited_case` |

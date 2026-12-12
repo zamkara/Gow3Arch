@@ -6,8 +6,11 @@ from test_launcher_save import LauncherOverTemporaryFiles, launcher
 
 
 class ClearShaderCache(LauncherOverTemporaryFiles):
+    def setUp(self):
+        super().setUp()
+        self.app.app['user_dir'] = ''  # Use the isolated launcher data directory.
+
     def make_cache(self):
-        self.app.app['user_dir'] = ''  # not the saves folder of the machine running the tests
         cache = launcher.DATA_DIR / 'user' / 'cache' / 'CUSA01623' / 'pipeline-binaries' / 'shared'
         cache.mkdir(parents=True)
         (cache / 'a.bin').write_bytes(b'x' * 4096)
